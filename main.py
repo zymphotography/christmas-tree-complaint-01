@@ -1,22 +1,26 @@
-"""Print the Christmas tree's one-line complaint and save it as the entry."""
+"""Christmas tree complaint: emit the one-liner entry."""
 
-from pathlib import Path
+import os
 
-COMPLAINT = (
-    "Three weeks holding your crooked star, a dry water bowl, and the cat "
-    "at 3 a.m. — and at six you wake me to watch you shred paper on my roots."
-)
+LINE = "Three weeks holding your crooked star, a dry water bowl, and the cat at 3 a.m. — and at six you wake me to watch you shred paper on my roots."
+
+assert len(LINE) <= 200
 
 
-def main() -> None:
-    assert len(COMPLAINT) <= 200, len(COMPLAINT)
-    out_dir = Path("/output")
+def _write_entry():
+    """Persist the line, preferring /output and falling back locally."""
     try:
-        out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "entry.txt").write_text(COMPLAINT + "\n", encoding="utf-8")
+        os.makedirs("/output", exist_ok=True)
+        with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+            handle.write(LINE + "\n")
     except OSError:
-        Path("entry.txt").write_text(COMPLAINT + "\n", encoding="utf-8")
-    print(COMPLAINT, flush=True)
+        with open("./entry.txt", "w", encoding="utf-8") as handle:
+            handle.write(LINE + "\n")
+
+
+def main():
+    _write_entry()
+    print(LINE, flush=True)
 
 
 if __name__ == "__main__":
